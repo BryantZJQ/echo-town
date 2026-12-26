@@ -405,13 +405,13 @@ nav button.active:after {
   aspect-ratio: 1;
   border-radius: 50%;
   background-size: 300% 200%;
-  background-image: url('./art/cast.png');
+  background-image: url('./art/cast.webp');
   vertical-align: middle;
 }
 .tile {
   border-radius: 7px;
   background-size: 300% 300%;
-  background-image: url('./art/clues.png');
+  background-image: url('./art/clues.webp');
 }
 .town {
   position: relative;
@@ -445,7 +445,7 @@ nav button.active:after {
 }
 .picture,
 .locationArt {
-  background-image: url('./art/town.png');
+  background-image: url('./art/town.webp');
   background-size: 100% 100%;
   background-repeat: no-repeat;
 }
@@ -453,7 +453,7 @@ nav button.active:after {
   filter: saturate(0.93) brightness(0.86);
 }
 .picture.vertical {
-  background-image: url('./art/mobile.png');
+  background-image: url('./art/mobile.webp');
 }
 .shade {
   pointer-events: none;
