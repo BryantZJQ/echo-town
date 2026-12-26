@@ -1,0 +1,90 @@
+{
+  "scope": "One real DeepSeek run with original fictional prompts, no live player data. Times and wording vary.",
+  "captured": [
+    {
+      "kind": "interview",
+      "question": "馆长，忙了一整天，您平时喜欢怎么放松？",
+      "answer": "让我随意走走，把每盏灯都关一遍就够放松了。",
+      "trace": {
+        "tick": 0,
+        "actor": "lin",
+        "mode": "deepseek",
+        "model": "deepseek-flash",
+        "ms": 600,
+        "inputTokens": 539,
+        "outputTokens": 24,
+        "cacheHits": 384,
+        "recalled": [
+          "展锁上的蓝痕"
+        ],
+        "options": [
+          "回忆停电时刻",
+          "指出调查方向",
+          "补充个人经历",
+          "谈起日常",
+          "即兴闲谈"
+        ],
+        "selected": "即兴闲谈",
+        "gate": "日常闲谈，无证据变更",
+        "mood": "平静",
+        "turn": 1
+      }
+    },
+    {
+      "kind": "interview",
+      "question": "熄灯的时候，您在哪儿？",
+      "answer": "您问得仔细，我理当照实说。熄灯时我在东厅安顿受惊的孩子。电一来，展柜的门开着，锁却好好的。",
+      "trace": {
+        "tick": 1,
+        "actor": "lin",
+        "mode": "deepseek",
+        "model": "deepseek-flash",
+        "ms": 434,
+        "inputTokens": 561,
+        "outputTokens": 21,
+        "cacheHits": 256,
+        "recalled": [
+          "展锁上的蓝痕"
+        ],
+        "options": [
+          "回忆停电时刻",
+          "指出调查方向",
+          "补充个人经历",
+          "谈起日常"
+        ],
+        "selected": "回忆停电时刻",
+        "gate": "缺少可核实依据",
+        "mood": "平静",
+        "turn": 2
+      }
+    },
+    {
+      "kind": "phone",
+      "tick": 2,
+      "lines": [
+        {
+          "actor": "ye",
+          "listener": "shen",
+          "content": "有人跟我提起，备用灯亮的时候，海边还有人走动。",
+          "label": "守塔日志",
+          "shared": true,
+          "mode": "deepseek",
+          "tokens": 541,
+          "ms": 791,
+          "model": "deepseek-flash"
+        },
+        {
+          "actor": "shen",
+          "listener": "ye",
+          "content": "报时的钟未必需要人守着。你听见那一声了吗？",
+          "label": "定时报鸣的滚筒",
+          "shared": true,
+          "mode": "deepseek",
+          "tokens": 387,
+          "ms": 361,
+          "model": "deepseek-flash"
+        }
+      ]
+    }
+  ]
+}

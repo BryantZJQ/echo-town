@@ -1,0 +1,6 @@
+src/base.html
+dist/
+node_modules/
+.tmp/
+assets/
+public/
