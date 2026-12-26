@@ -9,6 +9,7 @@
     "test": "tsx --test tests/*.test.ts",
     "e2e": "playwright test",
     "live": "tsx scripts/live.ts",
+    "encode": "node scripts/encode.mjs",
     "evaluate": "tsx scripts/evaluate.ts",
     "check": "npm run build && npm test && npm run evaluate",
     "format": "prettier --write engine server src scripts tests playwright.config.ts",

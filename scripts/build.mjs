@@ -1,6 +1,7 @@
 import { build } from 'esbuild'
 import { mkdir, readFile, writeFile, cp } from 'node:fs/promises'
 import { join } from 'node:path'
+import { createHash } from 'node:crypto'
 const out = 'dist/www'
 await mkdir(out, { recursive: true })
 await cp('public', out, { recursive: true })
@@ -36,8 +37,8 @@ const embedded = await build({ ...browser, define: { ...browser.define, PORTABLE
 const data = async (file, mime) =>
   'data:' + mime + ';base64,' + (await readFile(join('public', file))).toString('base64')
 let single = css
-for (const filename of ['town.png', 'cast.png', 'clues.png', 'mobile.png', 'serif.woff2']) {
-  const url = await data('art/' + filename, filename.endsWith('woff2') ? 'font/woff2' : 'image/png')
+for (const filename of ['town.webp', 'cast.webp', 'clues.webp', 'mobile.webp', 'serif.woff2']) {
+  const url = await data('art/' + filename, filename.endsWith('woff2') ? 'font/woff2' : 'image/webp')
   single = single.replaceAll('./art/' + filename, () => url)
 }
 const js = embedded.outputFiles[0].text.replace(/<\/script/gi, '<\\/script')
@@ -45,11 +46,15 @@ const license =
   (await readFile('assets/OFL.txt', 'utf8')) + '\n' + (await readFile('assets/THIRD_PARTY.txt', 'utf8'))
 // Publish only the portable client, never a database, a service or a model key.
 const site = 'dist/site'
+const version = (bytes) => createHash('sha256').update(bytes).digest('hex').slice(0, 12)
+const siteHTML = html
+  .replace('./app.css', './app.css?v=' + version(css))
+  .replace('./app.js', './app.js?v=' + version(embedded.outputFiles[0].contents))
 await mkdir(site, { recursive: true })
 await cp('public', site, { recursive: true })
 await Promise.all([
   writeFile(join(site, 'app.js'), embedded.outputFiles[0].text),
-  writeFile(join(site, 'index.html'), html),
+  writeFile(join(site, 'index.html'), siteHTML),
   writeFile(join(site, 'app.css'), css),
   writeFile(join(site, '.nojekyll'), ''),
   writeFile(join(site, 'NOTICE.txt'), license),
